@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(fader-fx LANGUAGES CXX)
+project(image-fader LANGUAGES CXX)
 
 set(PLUGIN_BUILD_VERSION "0.1.0-dev" CACHE STRING "Unique plugin build version")
 
@@ -29,30 +29,31 @@ if(NOT OBS_LIBOBS_LIBRARY)
   message(FATAL_ERROR "Could not locate OBS 28 obs.lib under ${OBS_SDK_ROOT}/build64")
 endif()
 
-add_library(fader-fx MODULE
+add_library(image-fader MODULE
   src/plugin-main.cpp
-  src/fader-fx-filter.cpp)
+  src/image-fader-filter.cpp)
 
-target_include_directories(fader-fx PRIVATE
+target_include_directories(image-fader PRIVATE
   "${OBS_SOURCE_INCLUDE_DIR}"
   "${OBS_GENERATED_INCLUDE_DIR}"
   "${CMAKE_CURRENT_SOURCE_DIR}/src")
 
-target_link_libraries(fader-fx PRIVATE "${OBS_LIBOBS_LIBRARY}")
+target_link_libraries(image-fader PRIVATE "${OBS_LIBOBS_LIBRARY}")
 
-target_compile_definitions(fader-fx PRIVATE
+target_compile_definitions(image-fader PRIVATE
   WIN32_LEAN_AND_MEAN
   NOMINMAX
   PLUGIN_BUILD_VERSION="${PLUGIN_BUILD_VERSION}")
 
-set_target_properties(fader-fx PROPERTIES
+set_target_properties(image-fader PROPERTIES
   PREFIX ""
   OUTPUT_NAME "obs-fader-fx"
   SUFFIX ".dll")
 
-install(TARGETS fader-fx
+install(TARGETS image-fader
   RUNTIME DESTINATION "obs-plugins/64bit"
   LIBRARY DESTINATION "obs-plugins/64bit")
 
+# OBS resolves module data relative to the DLL basename. Keep these names aligned.
 install(DIRECTORY data/
   DESTINATION "data/obs-plugins/obs-fader-fx")

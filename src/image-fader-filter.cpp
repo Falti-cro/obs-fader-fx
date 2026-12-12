@@ -84,7 +84,7 @@ static void set_vec4(vec4 *value, float x, float y, float z, float w)
 
 static const char *image_fader_filter_name(void *)
 {
-	return obs_module_text("FaderFXFilter");
+	return obs_module_text("ImageFaderFilter");
 }
 
 static void image_fader_filter_update(void *data, obs_data_t *settings)
@@ -133,7 +133,7 @@ static void *image_fader_filter_create(obs_data_t *settings, obs_source_t *sourc
 	auto *filter = new image_fader_filter_data();
 	filter->context = source;
 
-	char *effect_path = obs_module_file("effects/fader-fx.effect");
+	char *effect_path = obs_module_file("effects/image-fader.effect");
 	char *error_string = nullptr;
 
 	obs_enter_graphics();
@@ -142,7 +142,7 @@ static void *image_fader_filter_create(obs_data_t *settings, obs_source_t *sourc
 	bfree(effect_path);
 
 	if (!filter->effect) {
-		blog(LOG_ERROR, "[Fader FX] Could not load fader-fx.effect: %s",
+		blog(LOG_ERROR, "[ImageFader] Could not load image-fader.effect: %s",
 		     error_string ? error_string : "unknown error");
 		bfree(error_string);
 		delete filter;
@@ -169,7 +169,7 @@ static void *image_fader_filter_create(obs_data_t *settings, obs_source_t *sourc
 		filter->radial_opacity && filter->radial_curve && filter->source_aspect;
 
 	if (!filter->params_valid) {
-		blog(LOG_ERROR, "[Fader FX] One or more effect parameters are missing");
+		blog(LOG_ERROR, "[ImageFader] One or more effect parameters are missing");
 		obs_enter_graphics();
 		gs_effect_destroy(filter->effect);
 		obs_leave_graphics();
@@ -187,7 +187,7 @@ static void image_fader_filter_destroy(void *data)
 	if (!filter)
 		return;
 
-	blog(LOG_INFO, "[Fader FX] Destroying filter: source='%s', rendered_frames=%" PRIu64
+	blog(LOG_INFO, "[ImageFader] Destroying filter: source='%s', rendered_frames=%" PRIu64
 	     ", skipped_frames=%" PRIu64,
 	     filter->context ? obs_source_get_name(filter->context) : "(null)",
 	     filter->render_count, filter->skipped_render_count);
